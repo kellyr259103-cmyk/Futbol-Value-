@@ -1,0 +1,24 @@
+# Configuración de Streamlit — tema oscuro con fuente monospace
+[theme]
+base = "dark"
+primaryColor = "#3fb950"
+backgroundColor = "#0d1117"
+secondaryBackgroundColor = "#161b22"
+textColor = "#c9d1d9"
+font = "monospace"
+
+[server]
+# headless = false → al hacer doble clic en "Abrir programa.bat" se abre
+# solo en el navegador (no hay que escribir nada a mano).
+headless = false
+# No mostrar la pregunta de correo de bienvenida de Streamlit: bloqueaba
+# el arranque esperando una respuesta en la ventana negra.
+showEmailPrompt = false
+port = 8501
+
+[browser]
+gatherUsageStats = false
+
+[client]
+toolbarMode = "minimal"
+showErrorDetails = "auto"

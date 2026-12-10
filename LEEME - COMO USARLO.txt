@@ -1,0 +1,259 @@
+﻿FUTBOL VALUE — CÓMO USARLO (no hace falta saber programar)
+
+
+1) ABRIR EL PROGRAMA
+   - Doble clic en el icono del escritorio:  «Futbol Value»
+     (o en «Abrir programa.bat» que está dentro de la carpeta del programa).
+   - Se abre solo en tu navegador (página oscura, estilo consola).
+   - Para CERRARLO: cierra la ventana negra que queda abajo.
+
+
+2) YA HAY 19 LIGAS CARGADAS  (si faltara alguna, se carga en un clic)
+   La base de datos YA contiene 36.610 partidos de 19 ligas, con 6-7 temporadas
+   por liga. Los datos son resultados históricos (quién ganó, goles, corners,
+   tarjetas…) y de ahí aprende el modelo. CADA LIGA SE CALCULA POR SEPARADO.
+
+   Ligas listas para analizar (el código entre paréntesis es el de la web):
+     Inglaterra: Premier League (E0), Championship (E1), League One (E2),
+                 League Two (E3)
+     España:     LaLiga (SP1), LaLiga Hypermotion (SP2)
+     Italia:     Serie A (I1), Serie B (I2)
+     Alemania:   Bundesliga (D1), 2. Bundesliga (D2)
+     Francia:    Ligue 1 (F1), Ligue 2 (F2)
+     Bélgica (B1), Países Bajos (N1), Portugal (P1), Grecia (G1),
+     Turquía (T1), Escocia Premiership (SC0) y Championship (SC1)
+
+   Si descargas MÁS temporadas o ligas de https://www.football-data.co.uk
+   (gratis, sin registro), pon los CSV en la carpeta:
+        D:\BASE DATA
+   y en la app, pestaña «Datos»:
+   1. Deja el campo «Carpeta con los CSV descargados» como está (D:\BASE DATA).
+   2. Pulsa el botón «⬇️ Importar todas las ligas de la carpeta».
+   3. Verás un mensaje VERDE: ficheros leídos, partidos NUEVOS y nº de ligas.
+      Los partidos que ya estaban NO se duplican: puedes pulsar cuantas veces
+      quieras. Si algún fichero tiene error, se dice y los demás se importan.
+   4. CIERRA la ventana negra y vuelve a abrir el programa (para vaciar la
+      memoria caché de los modelos).
+
+   También puedes arrastrar un archivo suelto al recuadro «Subir Excel / CSV».
+   Recomendación: mínimo 2-3 temporadas por liga para que las predicciones
+   sean fiables. Cuantos más datos, mejor.
+
+
+3) PREDICCIÓN
+   - Pestaña «Predicción». Arriba verás CUATRO controles EN ESTE ORDEN:
+        Ligas   |   Temporadas   |   Local   |   Visitante
+   - En el PRIMER desplegable, «Ligas», elige la que quieras: verás los
+     nombres completos (por ejemplo «SP1 · España · LaLiga» o
+     «E0 · Inglaterra · Premier League»). Luego elige temporadas, local y
+     visitante (el Árbitro va justo debajo).
+   - Esa liga se usa TAMBIÉN en Backtest y en las medias: cambiar de liga
+     no mezcla equipos ni datos de otras ligas.
+   - VERÁS DOS APARTADOS:
+     a) PRONOSTICO POR MERCADO — una predicción por mercado, con SÓLO
+        probabilidad y cuota justa (sin cuotas de casas):
+          Ganador | Empate | Resultado exacto | Goles | Ambos marcan |
+          Tarjetas | Corners y Faltas (total, LOCAL y VISITANTE) |
+          Remates y Tiros a puerta (total, LOCAL y VISITANTE) | Hándicap
+        Arriba verás además «Resultado correcto más probable» (p. ej.
+        1-0, 1-1) con su probabilidad y los GOLES ESPERADOS (xG) de
+        cada equipo. Al final de la tabla están «Goles esperados
+        local» y «Goles esperados visitante» (p. ej. 1.72 goles);
+        son un valor del modelo, no una probabilidad, por eso no
+        tienen cuota justa ni aparecen en el Top N.
+     b) TOP 3 (mejores opciones) — ordenado de MEJOR A PEOR por
+        probabilidad de ocurrir; la nº1 es la recomendación (puedes
+        cambiar el 3 con «Top N de las mejores opciones»). La tarjeta
+        «MEJOR OPCIÓN» y el ranking ponen el NOMBRE DEL EQUIPO, para
+        que sepas a quién apostar (p. ej. «Faltas Over 11.5 Fulham»).
+     c) AUDITORÍA DE λ (desplegable «🧮 Auditoría de λ») — abriéndolo ves,
+        por mercado, LOS NÚMEROS CON LOS QUE SE CALCULA la predicción:
+        la media de la liga (local y visitante), lo fuerte que está cada
+        equipo respecto a esa media, el factor del árbitro y, al final,
+        el λ (goles/corners/faltas/tarjetas/remates/tiros a puerta esperados)
+        del que sale la
+        probabilidad. En goles comprueba además que el modelo es
+        COHERENTE con la media de la liga.
+   - EN EL TOP 3 PON TU CUOTA: en los campos «✏️ Pon la cuota de tu casa»
+     escribe la cuota real de tu casa para cada opción (0 = sin cuota).
+     La cuota justa la calcula el modelo con tus datos; NO usa las del Excel.
+        Mercado | Selección | Prob. | Cuota justa | Tu cuota | EV % | Veredicto
+     - Veredicto en VERDE = hay valor (EV por encima del umbral).
+
+
+4) VER SI EL MÉTODO FUNCIONA (backtest)
+   - La liga se toma del desplegable «Ligas» de la pestaña Predicción.
+   - Pestaña «Backtest» → pulsa ejecutar. El backtest usa SOLO esa liga.
+   - Entrena solo con datos PASADOS y predice el futuro (sin trampa: no usa
+     resultados que aún no ocurrieron).
+   - Te da: Brier y log-loss (qué tan acertado es), calibración, curva de ROI
+     y comparación contra las cuotas de Pinnacle/Average.
+   - Backtest del Monte Carlo por consola:
+        python main.py backtest-mc --liga E0 --temporada 2024/25 --n-sim 2000
+     Guarda resultados/mc_detalle.csv, mc_resumen.csv y mc_calibracion.csv.
+
+
+4.1) SIMULADOR MONTE CARLO (pestaña «🎲 Monte Carlo»)
+   - Elige Liga, Temporada, Mercado, Local, Visitante y, si quieres, Árbitro.
+   - Pulsa «Simular partido». Usa 20.000 simulaciones y una semilla fija:
+     el mismo partido da el mismo resultado cada vez.
+   - Cada mercado tiene su propio modelo:
+       Goles: Dixon-Coles (marcadores 0-0, 1-0, 0-1, 1-1).
+       Ambos marcan: sale de la MISMA simulación de goles (es coherente).
+       Remates, corners, faltas y amarillas: Binomial Negativa.
+       Remates a puerta: fracción de los remates totales (nunca los supera).
+   - En la tabla Over/Under escribe la cuota de TU casa en cada línea, por
+     separado para Over y Under. La columna EV % te dice si hay valor.
+   - Debajo tienes «Mercado por equipo»: elige Corners, Goles, Remates,
+     Remates a puerta, Faltas o Tarjetas para ver las probabilidades del local
+     y del visitante. En Corners las líneas van de 2.5 a 9.5, igual para Over
+     y Under. Cada lado tiene su cuota justa, su cuota de casa manual y su EV %.
+   - Puedes descargar todos los resultados con «Descargar CSV de la simulación».
+
+
+5) VER CÓMO NOS FUE LA ÚLTIMA JORNADA (resultados)
+   - Pestaña «📋 Resultados» (barra lateral). Muestra SOLO la última jornada
+     ya jugada, de TODAS las ligas: win rate, ROI con la cuota justa del modelo,
+     ROI con la cuota real de football-data (cuando existe), cuota justa media
+     y QUÉ MERCADOS GANAN MÁS Y EN CUÁLES SE PIERDE MÁS.
+   - Cada partido tiene su TOP 3 guardado. Se guarda automáticamente cuando
+     pulsas «Predecir» en un partido próximo, y se califica solo cuando importas
+     el CSV con el marcador (o al usar la importación por carpeta de Datos).
+   - Botón «🔄 Calcular jornada pasada»: calcula el TOP 3 de los partidos ya
+     jugados que aún no tenían predicción. Usa modelos entrenados SOLO con
+     partidos ANTERIORES a esa jornada (sin trampa).
+   - Fechas cercanas (hasta 7 días) se juntan en la misma jornada: por eso el
+     informe de noviembre reúne todos los partidos del fin de semana, no solo
+     los del último día.
+   - «Ganador / Perdedor / Push»: push = devolución (no gana ni pierde).
+     El ROI es con stake plano de 1 por predicción (3 por partido).
+   - Para los destacados «se gana más / se pierde más» se exigen al menos
+     10 predicciones en ese mercado; la tabla completa está justo debajo.
+
+
+6) AJUSTES
+   - Vida media del decaimiento (180 días por defecto): cuánto pesan los
+     partidos viejos frente a los recientes (a más días, más forma reciente).
+     Se GUARDA (db\ajustes.json) y el backtest por consola (main.py)
+     respeta este mismo valor.
+   - Suavizado de fuerzas (k = 5 por defecto): si un equipo tiene pocos
+     partidos, su fuerza se acerca a la de un equipo «normal» para no
+     fijarse en 2-3 partidos sueltos.
+   - Partidos mínimos por temporada (50 por defecto): si la temporada va
+     empezando y tiene menos de esos partidos, su media se mezcla con la
+     de la temporada anterior (no se predice con tan pocos datos).
+     También lo usa el backtest para arrancar Dixon-Coles.
+   - Umbral de EV (3 % por defecto), fracción de Kelly (25 %) y TIPO de
+     Kelly: «Clásico» o «Robusto» (apuesta menos cuando la muestra es
+     pequeña; el EV y el veredicto no cambian).
+   - Fuente de cuotas (Pinnacle / Average / Bet365), método de margen,
+     líneas Over/Under y líneas de corners/faltas/tarjetas, remates y tiros
+     a puerta (los totales LOCAL y VISITANTE de remates/tiros a puerta
+     generan sus líneas SOLOS, cerca de lo que el modelo espera).
+   - BLEND CON EL MERCADO (desactivado por defecto): mezcla la probabilidad
+     del modelo con la del mercado sin margen (sólo 1X2, O/U 2.5 y
+     Hándicap) para calcular la cuota justa y el EV. El ranking y la
+     recomendación siguen siendo SÓLO del modelo y tu cuota de casa nunca
+     se rellena sola. Peso configurable (70 % modelo por defecto).
+   - FACTOR DE CONTEXTO (activado por defecto): multiplica tarjetas,
+     faltas y corners según la rivalidad de los derbis (histórico cara a
+     cara) y la lucha por título o descenso; pesos configurables con el
+     orden tarjetas > faltas > corners. Los goles no se tocan (tampoco remates ni tiros a puerta). Sólo mira
+     partidos ANTERIORES a la fecha del partido (sin trampa de futuro).
+
+
+7) PARTIDOS PRÓXIMOS (los descarga la app)
+   - En «🎯 Predicción» hay una sección «Próximos partidos (football-data.org)»
+     con los partidos de los próximos 7 días (o 14, eligiéndolo en «Días hacia
+     adelante»). Junto a cada partido hay un botón «Predecir»: al pulsarlo, los
+     desplegables Local y Visitante se rellenan solos con ese partido.
+   - LA ÚNICA COSA QUE NECESITAS ES UNA CLAVE GRATIS (sólo una vez):
+     1. Entra en https://www.football-data.org/client/register (registro
+        gratis) y copia la clave (empieza por «31a…»).
+     2. Pestaña «⚙️ Ajustes» → pégala en «API key de football-data.org» →
+        botón «Guardar API key». Se queda guardada en tu ordenador.
+     3. Vuelve a «🎯 Predicción» y pulsa «🔄 Actualizar partidos próximos».
+   - Después se actualiza SOLA si los partidos tienen más de 12 horas, y
+     siempre puedes refrescarlos a mano con ese mismo botón.
+   - Los partidos quedan guardados en la base de datos (tabla proximos): no
+     hace falta volver a descargarlos.
+   - Si algún equipo sale en rojo «sin historial», la app NO deja predecir ese
+     partido (no conoce al equipo y daría números falsos). Casi siempre verás
+     un botón «Vincular «nombre de tus datos»»: PÚLSALO y ya está (se guarda
+     solo y el partido queda listo al momento, sin re-descargar nada).
+     Sólo si no aparece ningún botón, edítalo a mano en
+     futbol-value\db\mapeos_equipos.json:
+        "E0": { "Equipo Que Pone La API": "Nombre En Tus Datos" }
+     y cierra y vuelve a abrir la app.
+   - El mapeo ya viene probado con Premier, LaLiga y Serie A: nombres como
+     «Manchester City FC» se reconocen como «Man City» y «SS Lazio» como
+     «Lazio» sin hacer nada.
+   - El plan gratuito no incluye todas las ligas: si ves «403», esa liga no
+     está en tu plan (prueba con Premier League E0 o LaLiga SP1, que sí suelen
+     estar incluidas).
+
+
+8) CUOTAS DE CASAS (The Odds API)
+   - En «🎯 Predicción», justo debajo de «Próximos partidos», verás la sección
+     «💰 Cuotas de casas (The Odds API)».
+   - Pestaña «⚙️ Ajustes» → «API key de The Odds API» → botón «Guardar API key
+     The Odds». La clave que nos diste ya está guardada ahí; también puedes
+     cambiarla o usar la variable de entorno THE_ODDS_API_KEY (ella manda).
+   - Elige las ligas (por defecto la que estés mirando) y pulsa «🔄 Actualizar
+     cuotas (N créditos)». Coste: 6 créditos por liga (3 mercados × 2 regiones).
+     El plan gratis tiene 500 créditos al mes: ABRIR la página no gasta nada,
+     sólo el botón. Las cuotas se guardan 15 minutos y en pantalla se ve cuántos
+     créditos quedan.
+   - La tabla muestra la MEJOR CUOTA de cada mercado entre todas las casas:
+        1 | X | 2                       (ganador local / empate / visitante)
+        Hándicap (local / visitante)    con su línea
+        Over/Under de goles             con su línea
+     La columna «Casas» dice cuántas casas cotizan ese partido.
+   - Selecciona un partido para ver el desglose por casa, el botón «🎯 Predecir
+     este partido» (rellena Local y Visitante) y «🧾 Córners / tarjetas / BTTS»
+     (4 créditos) con los mercados extra. Las tarjetas se piden pero suelen
+     salir vacías: depende de lo que ofrezcan las casas.
+   - De las 19 ligas el API trae 17. Ligue 2 (F2) y Scottish Championship (SC1)
+     no existen allí: se descartan solas, no es un error.
+
+
+DÓNDE SE GUARDA TODO
+   - Base de datos:  futbol-value\db\futbol.db   (19 ligas, todas juntas)
+   - Partidos próximos descargados: la tabla «proximos» de esa misma BD.
+   - Alias de nombres de equipos (API → tus datos):
+     futbol-value\db\mapeos_equipos.json
+   - Tus claves (football-data.org y The Odds API) y la vida media:
+     futbol-value\db\ajustes.json
+   - Últimas cuotas descargadas (se renuevan cada 15 min):
+     futbol-value\db\odds_cache.json
+   - Copia por si acaso antes de la carga multi-liga:
+     futbol-value\db\futbol_pre_multiliga.db.bak
+   - Dentro de esa BD están las «medias de liga» (tabla medias_liga), UNA FILA
+     POR LIGA, TEMPORADA Y MERCADO; se recalculan SOLAS cada vez que importas
+     datos y las ves en Datos → «📊 Medias de liga guardadas».
+   - Copias de seguridad de los CSV:  futbol-value\resultados\
+   - Los Excel que subes se guardan en:  futbol-value\data\
+   - Tus CSV descargados siguen en:  D:\BASE DATA  (no se mueven ni se borran)
+
+SOLUCIÓN DE PROBLEMAS
+   - "No hay datos. Ve a la pestaña Datos e importa un Excel" → pasa el paso 2.
+   - "Falta la API key" o error «403» al actualizar partidos → sigue el paso 7
+     (clave gratis de football-data.org).
+   - Un partido en rojo «sin historial» → pulsa el botón «Vincular» de ese
+     partido (paso 7). Si no hay botón, añade el alias a mano en
+     db\mapeos_equipos.json y reinicia la app.
+   - "No veo mi liga" → impórtala desde D:\BASE DATA (paso 2) y REINICIA la app.
+   - "Sin API key de The Odds API" → sigue el paso 8 (o define THE_ODDS_API_KEY).
+   - "Créditos restantes: 0" → consulta menos ligas (6 créditos por liga) o espera
+     al siguiente mes; las cuotas guardadas duran 15 minutos y no gastan.
+   - Cambiaste de liga y ves otros equipos → es normal: cada liga tiene los
+     suyos. Mira el desplegable «Ligas» de Predicción (o el estado de la
+     barra lateral) para ver qué liga está activa.
+   - En España (y en otras 12 ligas) no aparece el desplegable «Árbitro»:
+     los CSV de football-data NO traen ese dato para esas ligas (la BD sí
+      está bien importada). El modelo calcula igual, simplemente no aplica
+     el factor de árbitro. Sí aparece en Inglaterra (E0, E1, E2, E3) y
+     Escocia (SC0, SC1).
+   - No se abre el navegador → escribe a mano  http://localhost:8501
+   - Puerto 8501 ocupado (app abierta dos veces) → cierra la ventana negra
+     anterior y vuelve a abrir.

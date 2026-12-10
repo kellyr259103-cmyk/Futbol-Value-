@@ -1,0 +1,41 @@
+{
+  "E0": {
+    "Manchester City FC": "Man City",
+    "Manchester United FC": "Man United",
+    "Nottingham Forest FC": "Nott'm Forest",
+    "Wolverhampton Wanderers FC": "Wolves",
+    "Sheffield United FC": "Sheffield United"
+  },
+  "SP1": {
+    "Club Atlético de Madrid": "Ath Madrid",
+    "Athletic Club": "Ath Bilbao",
+    "RC Deportivo La Coruña": "La Coruna",
+    "RCD Espanyol": "Espanol",
+    "Real Betis Balompié": "Betis"
+  },
+  "I1": {
+    "FC Internazionale Milano": "Inter"
+  },
+  "E1": {
+    "Preston North End FC": "Preston"
+  },
+  "D1": {
+    "Borussia Mönchengladbach": "M'gladbach",
+    "FC Bayern München": "Bayern Munich"
+  },
+  "N1": {
+    "NEC": "Twente"
+  },
+  "F1": {
+    "Paris FC": "Paris FC",
+    "Le Havre AC": "Le Havre",
+    "Le Mans FC": "Le Mans",
+    "AJ Auxerre": "Auxerre"
+  },
+  "P1": {
+    "Rio Ave FC": "Rio Ave",
+    "Vitória SC": "Estoril",
+    "FC Porto": "Porto",
+    "Sport Lisboa e Benfica": "Benfica"
+  }
+}
